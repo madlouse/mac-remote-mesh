@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.sqlite
+*.db
+*.tar.gz
+*.zip
+*.pem
+*.key
+.venv/

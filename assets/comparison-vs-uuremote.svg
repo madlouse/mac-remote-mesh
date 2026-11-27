@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#091120"/>
+    </linearGradient>
+    <linearGradient id="winCol" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#022c22" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="kpiGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="kpiBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="kpiPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="kpiCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#164e63"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <!-- Crisp Vector Status Icons -->
+    <g id="icoOk">
+      <circle cx="9" cy="9" r="9" fill="#10b981"/>
+      <path d="M5 9.2 L7.8 12 L13.5 6" fill="none" stroke="#022c22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="icoNo">
+      <circle cx="9" cy="9" r="9" fill="#ef4444"/>
+      <path d="M5.5 5.5 L12.5 12.5 M12.5 5.5 L5.5 12.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="icoWarn">
+      <polygon points="9,1 17,16 1,16" fill="#f59e0b"/>
+      <rect x="8.1" y="6" width="1.8" height="5.5" rx="0.8" fill="#0f172a"/>
+      <circle cx="9" cy="13.5" r="1.1" fill="#0f172a"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="260" x2="1600" y2="260"/>
+    <line x1="0" y1="520" x2="1600" y2="520"/>
+    <line x1="0" y1="780" x2="1600" y2="780"/>
+    <line x1="400" y1="0" x2="400" y2="1000"/>
+    <line x1="800" y1="0" x2="800" y2="1000"/>
+    <line x1="1200" y1="0" x2="1200" y2="1000"/>
+  </g>
+
+  <!-- Title -->
+  <text x="800" y="54" text-anchor="middle" font-size="28.5" font-weight="900" fill="#f8fafc">
+    0 年费解锁 Mac 视网膜级 Retina 远控：实测反超对比（平替 UU 远程 / UU Remote）
+  </text>
+  <text x="800" y="88" text-anchor="middle" font-size="15.5" font-weight="500" fill="#94a3b8">
+    别人花 ¥238/年 买高清 · 本方案核心全免费、0 订阅费（无头主机可用 BetterDisplay Pro 14天试用或 ¥15 HDMI 欺骗器），内存反降 ~275MB
+  </text>
+
+  <!-- Top 4 Hero KPI Cards -->
+  <g transform="translate(60, 114)" filter="url(#shadow)">
+    <rect width="348" height="114" rx="16" fill="url(#kpiGreen)" stroke="#34d399" stroke-width="1.8"/>
+    <text x="24" y="34" font-size="14" font-weight="700" fill="#a7f3d0">订阅与画质门槛</text>
+    <text x="24" y="72" font-size="30" font-weight="900" fill="#ffffff">¥0 订阅年费</text>
+    <text x="24" y="98" font-size="13" fill="#d1fae5">省下 VIP ¥238/年 或 SVIP ¥758/年（无月费墙）</text>
+  </g>
+
+  <g transform="translate(436, 114)" filter="url(#shadow)">
+    <rect width="348" height="114" rx="16" fill="url(#kpiBlue)" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="24" y="34" font-size="14" font-weight="700" fill="#bfdbfe">Mac 写码文字清晰度</text>
+    <text x="24" y="72" font-size="28" font-weight="900" fill="#ffffff">2880×1800 HiDPI</text>
+    <text x="24" y="98" font-size="13" fill="#dbeafe">原生 2x Retina + 静态锐化，吊打 1080P 1x</text>
+  </g>
+
+  <g transform="translate(812, 114)" filter="url(#shadow)">
+    <rect width="348" height="114" rx="16" fill="url(#kpiPurple)" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="24" y="34" font-size="14" font-weight="700" fill="#ddd6fe">16GB Mac 常驻资源释放</text>
+    <text x="24" y="72" font-size="28" font-weight="900" fill="#ffffff">内存直降 ~275MB</text>
+    <text x="24" y="98" font-size="13" fill="#ede9fe">~100MB 替代 ~375MB（降 73% · Swap -930MB）</text>
+  </g>
+
+  <g transform="translate(1188, 114)" filter="url(#shadow)">
+    <rect width="352" height="114" rx="16" fill="url(#kpiCyan)" stroke="#22d3ee" stroke-width="1.8"/>
+    <text x="24" y="34" font-size="14" font-weight="700" fill="#a5f3fc">跨运营商延迟 &amp; 自动化</text>
+    <text x="24" y="72" font-size="28" font-weight="900" fill="#ffffff">22ms P2P + Agent</text>
+    <text x="24" y="98" font-size="13" fill="#cffafe">零商业中转 · 丢给 AI Agent 5 分钟配齐</text>
+  </g>
+
+  <!-- Main Comparison Table Frame -->
+  <g transform="translate(60, 252)" filter="url(#shadow)">
+    <rect width="1480" height="698" rx="20" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Winner Column Highlight Backdrop -->
+    <rect x="280" y="0" width="470" height="698" fill="url(#winCol)" stroke="#10b981" stroke-width="2.5"/>
+
+    <!-- Table Header Row (height 68) -->
+    <rect x="0" y="0" width="1480" height="68" rx="20" fill="#1e293b" opacity="0.55"/>
+    <rect x="280" y="0" width="470" height="68" fill="#065f46"/>
+    <line x1="0" y1="68" x2="1480" y2="68" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="28" y="42" font-size="18" font-weight="800" fill="#e2e8f0">选型对比维度</text>
+
+    <!-- Winner pill badge -->
+    <rect x="334" y="12" width="48" height="22" rx="11" fill="#fde047"/>
+    <text x="358" y="27" text-anchor="middle" font-size="11.5" font-weight="900" fill="#022c22">推荐</text>
+    <text x="538" y="30" text-anchor="middle" font-size="18.5" font-weight="900" fill="#ffffff">
+      本开源网格 (mac-remote-mesh)
+    </text>
+    <text x="515" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6ee7b7">
+      Tailscale + BetterDisplay + RustDesk :21118 + Sunshine
+    </text>
+
+    <text x="955" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#fca5a5">
+      UU 远程（12 月收费后）
+    </text>
+    <text x="955" y="54" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f87171">
+      商业会员制 · 闭源驻留守护进程
+    </text>
+
+    <text x="1320" y="32" text-anchor="middle" font-size="17" font-weight="800" fill="#cbd5e1">
+      macOS 原生 :5900 / 单装开源
+    </text>
+    <text x="1320" y="54" text-anchor="middle" font-size="12.5" font-weight="500" fill="#94a3b8">
+      未调优默认参数 / 跨网裸连
+    </text>
+
+    <!-- Row Dividers & Vertical Guides -->
+    <g stroke="#334155" stroke-width="1" opacity="0.7">
+      <line x1="280" y1="0" x2="280" y2="698"/>
+      <line x1="750" y1="0" x2="750" y2="698"/>
+      <line x1="1160" y1="0" x2="1160" y2="698"/>
+      <line x1="0" y1="158" x2="1480" y2="158"/>
+      <line x1="0" y1="248" x2="1480" y2="248"/>
+      <line x1="0" y1="338" x2="1480" y2="338"/>
+      <line x1="0" y1="428" x2="1480" y2="428"/>
+      <line x1="0" y1="518" x2="1480" y2="518"/>
+      <line x1="0" y1="608" x2="1480" y2="608"/>
+    </g>
+
+    <!-- ROW 1 -->
+    <g transform="translate(0, 68)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">1. 订阅成本与画质墙</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">4K/高刷/虚拟屏权限</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#34d399"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#6ee7b7">¥0 订阅费 · 无画质/帧率墙</text>
+      <text x="304" y="73" font-size="12.5" fill="#d1fae5">通道与双引擎全开源；无头虚拟屏可选 Pro 买断或 ¥15 硬件</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="110" height="9" rx="4.5" fill="#ef4444"/>
+      <use href="#icoNo" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fca5a5">VIP ¥238/年 · SVIP ¥758/年</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">免费版强制锁死 1080P / 30fps / 8Mbps</text>
+
+      <use href="#icoWarn" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#e2e8f0">¥0 但功能残缺</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">原生无虚拟屏；单装无引导踩坑多</text>
+    </g>
+
+    <!-- ROW 2 -->
+    <g transform="translate(0, 158)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">2. Mac 文字与代码锐度</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">IDE / Terminal / 网页</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#38bdf8"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#7dd3fc">2880×1800 原生 2x HiDPI 刀锋锐利</text>
+      <text x="304" y="73" font-size="13" fill="#d1fae5">BetterDisplay 注入 Retina 画布 + RustDesk 静态高画质</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="145" height="9" rx="4.5" fill="#f87171"/>
+      <use href="#icoNo" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fca5a5">免费档 1080P 1x 字体明显发虚</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">macOS 无次像素平滑，放大看代码边缘发毛</text>
+
+      <use href="#icoNo" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#fca5a5">模糊或彩色发毛</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">纯 Moonlight YUV420 小字发毛；:5900 跨代模糊</text>
+    </g>
+
+    <!-- ROW 3 -->
+    <g transform="translate(0, 248)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">3. 帧率、声音与光标响应</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">办公光标 + 影音高刷</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#34d399"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#6ee7b7">双引擎互补：0ms 光标 + 60fps 音画</text>
+      <text x="304" y="73" font-size="13" fill="#d1fae5">RustDesk 硬光标办公；Moonlight packetsize=1024 零丢帧</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="160" height="9" rx="4.5" fill="#fb923c"/>
+      <use href="#icoWarn" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fed7aa">免费档 30fps · 虚拟驱动依赖付费</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">超过 30fps 需买 VIP，且单引擎难兼顾清晰与低带宽</text>
+
+      <use href="#icoNo" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#fca5a5">MTU 1280 撞包卡顿</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">默认 1392B 包分片掉帧；无绝对鼠标定位偏移</text>
+    </g>
+
+    <!-- ROW 4 -->
+    <g transform="translate(0, 338)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">4. 被控端常驻资源占用</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">16GB 统一内存实测</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#a78bfa"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#ddd6fe">核心常驻 ~100 MiB · 空闲 0% CPU</text>
+      <text x="304" y="73" font-size="12.5" fill="#d1fae5">BetterDisplay 70MB + RustDesk 30MB，比 375MB 降 ~275MB</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="120" height="9" rx="4.5" fill="#ef4444"/>
+      <use href="#icoNo" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fca5a5">三守护进程常驻 ~375 MiB</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">UURemoteDaemon + Service + Server 常驻吃 Swap</text>
+
+      <use href="#icoNo" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#fca5a5">:5900 软编飙 107% CPU</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">跨网未优化原生共享易引发 WindowServer 高负载</text>
+    </g>
+
+    <!-- ROW 5 -->
+    <g transform="translate(0, 428)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">5. 跨网延迟与隐私安全</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">直连加密 / 代理防假死</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#22d3ee"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#67e8f9">22ms WireGuard P2P 端到端直连</text>
+      <text x="304" y="73" font-size="13" fill="#d1fae5">不经商业中转；双端绕行彻底根治 2 分钟断流假死</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="170" height="9" rx="4.5" fill="#fb923c"/>
+      <use href="#icoWarn" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fed7aa">依赖商业服务器 · SVIP 才给节点</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">需登录商业账号体系，屏幕控制权交由闭源守护进程</text>
+
+      <use href="#icoNo" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#fca5a5">公网 ID 绕行卡成 PPT</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">新手输 9 位 ID 走公共中继；单侧代理漏配必冻死</text>
+    </g>
+
+    <!-- ROW 6 -->
+    <g transform="translate(0, 518)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">6. 多设备与文件盘共享</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">M系/Intel/iPhone/iPad</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#34d399"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#6ee7b7">全对称网 + Taildrop + SMB 挂载</text>
+      <text x="304" y="73" font-size="13" fill="#d1fae5">老 Intel iMac 变高刷终端；无网盘限速秒传大文件</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="150" height="9" rx="4.5" fill="#f87171"/>
+      <use href="#icoWarn" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fca5a5">仅限自身远控窗口传文件</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">无法跨网直接 Finder Cmd+K 挂载外置加密 SSD</text>
+
+      <use href="#icoWarn" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#e2e8f0">碎片化需手工拼凑</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">缺少统一入口，Intel Mac 跑高性能共享会退化</text>
+    </g>
+
+    <!-- ROW 7 -->
+    <g transform="translate(0, 608)">
+      <text x="28" y="38" font-size="16" font-weight="800" fill="#f8fafc">7. 部署难度与可复制性</text>
+      <text x="28" y="64" font-size="12.5" fill="#94a3b8">小白人类 &amp; AI Agent</text>
+
+      <rect x="304" y="18" width="422" height="9" rx="4.5" fill="#fbbf24"/>
+      <use href="#icoOk" x="304" y="36"/>
+      <text x="330" y="50" font-size="15.5" font-weight="800" fill="#fde047">1 句 Prompt / 1 行脚本 5 分钟配齐</text>
+      <text x="304" y="73" font-size="13" fill="#d1fae5">含 AGENTS.md、Keychain PIN 脚本、防黑屏门禁 &amp; 体检</text>
+
+      <rect x="774" y="18" width="362" height="9" rx="4.5" fill="#450a0a"/>
+      <rect x="774" y="18" width="180" height="9" rx="4.5" fill="#fb923c"/>
+      <use href="#icoWarn" x="774" y="36"/>
+      <text x="800" y="50" font-size="15" font-weight="700" fill="#fed7aa">安装简单，但受制于会员策略</text>
+      <text x="774" y="73" font-size="13" fill="#cbd5e1">图形安装包即装即用，不可脚本审计或自助调优</text>
+
+      <use href="#icoNo" x="1184" y="34"/>
+      <text x="1210" y="48" font-size="14.5" font-weight="700" fill="#fca5a5">手工配极易翻车黑屏</text>
+      <text x="1184" y="73" font-size="12.5" fill="#94a3b8">先删旧远控即失联；403 CSRF、YAML 引号全靠猜</text>
+    </g>
+  </g>
+
+  <text x="800" y="980" text-anchor="middle" font-size="13.5" fill="#64748b">
+    实测环境：16 GB Mac mini (M4, 无头主机) ↔ MacBook Pro / Intel iMac / iPhone / iPad | 开源仓库：github.com/madlouse/mac-remote-mesh
+  </text>
+</svg>

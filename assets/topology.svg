@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardHost" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardTunnel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="50%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="820" fill="url(#bg)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="160" x2="1600" y2="160"/>
+    <line x1="0" y1="360" x2="1600" y2="360"/>
+    <line x1="0" y1="560" x2="1600" y2="560"/>
+    <line x1="0" y1="760" x2="1600" y2="760"/>
+    <line x1="400" y1="0" x2="400" y2="820"/>
+    <line x1="800" y1="0" x2="800" y2="820"/>
+    <line x1="1200" y1="0" x2="1200" y2="820"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="800" y="54" text-anchor="middle" font-size="30" font-weight="800" fill="#f8fafc">
+    架构揭秘：四件套各司其职与 N×N 多机对称共享拓扑图
+  </text>
+  <text x="800" y="88" text-anchor="middle" font-size="16" font-weight="500" fill="#94a3b8">
+    不是盲目装软件，而是让网络穿透、虚拟屏幕、办公编码、高刷影音和文件共享在正确参数下严丝合缝
+  </text>
+
+  <!-- Top Badges -->
+  <g transform="translate(230, 112)">
+    <rect x="0" y="0" width="250" height="34" rx="17" fill="#0f766e"/>
+    <text x="125" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ecfeff">① 网络穿透: Tailscale P2P (22ms)</text>
+  </g>
+  <g transform="translate(505, 112)">
+    <rect x="0" y="0" width="280" height="34" rx="17" fill="#1d4ed8"/>
+    <text x="140" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#eff6ff">② 无头 Retina: BetterDisplay 2x HiDPI</text>
+  </g>
+  <g transform="translate(810, 112)">
+    <rect x="0" y="0" width="280" height="34" rx="17" fill="#7c3aed"/>
+    <text x="140" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f5f3ff">③ 写码主力: RustDesk :21118 IP 直连</text>
+  </g>
+  <g transform="translate(1115, 112)">
+    <rect x="0" y="0" width="255" height="34" rx="17" fill="#b45309"/>
+    <text x="127" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fffbeb">④ 影音高刷: Sunshine + Moonlight</text>
+  </g>
+
+  <!-- Left / Center Host Block: Headless Mac mini M4 -->
+  <g transform="translate(65, 176)" filter="url(#shadow)">
+    <rect width="585" height="598" rx="18" fill="url(#cardHost)" stroke="#3b82f6" stroke-width="2"/>
+    <rect width="585" height="58" rx="18" fill="#1e3a8a"/>
+    <rect y="36" width="585" height="22" fill="#1e3a8a"/>
+    <text x="28" y="38" font-size="20" font-weight="800" fill="#ffffff">常驻主机 / 算力中心（无头 Mac mini M4）</text>
+    <text x="558" y="37" text-anchor="end" font-size="13" font-weight="700" fill="#93c5fd">arm64 · macOS</text>
+
+    <!-- Display Box -->
+    <g transform="translate(24, 78)">
+      <rect width="537" height="108" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="18" y="28" font-size="15.5" font-weight="700" fill="#38bdf8">BetterDisplay 虚拟 Retina 主屏（替代 UU 虚拟屏）</text>
+      <text x="18" y="55" font-size="13.5" fill="#e2e8f0">• 分辨率: 2880 × 1800 物理像素（UI 缩放 1440×900 @ 2x HiDPI · 60Hz）</text>
+      <text x="18" y="78" font-size="13.5" fill="#e2e8f0">• 开销: ~70 MiB 内存 · 0% 空闲 CPU（替代 UURemote ~375 MiB）</text>
+      <text x="18" y="100" font-size="12.5" fill="#94a3b8">• 防黑屏铁律: 先建 BetterDisplay 确认 Online: Yes → 再卸载 UURemote + caffeinate</text>
+    </g>
+
+    <!-- RustDesk Server Box -->
+    <g transform="translate(24, 202)">
+      <rect width="537" height="106" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="18" y="28" font-size="15.5" font-weight="700" fill="#a78bfa">RustDesk 被控服务（TCP :21118 直连 · 写代码/文字主力）</text>
+      <text x="18" y="55" font-size="13.5" fill="#e2e8f0">• 配置: direct-server = 'Y' · codec-preference = 'h264' · ~30 MiB 内存</text>
+      <text x="18" y="78" font-size="13.5" fill="#e2e8f0">• 体验: 静态文本高画质补偿 + 本地硬光标 0 延迟 + 双向剪贴板/传文件</text>
+      <text x="18" y="100" font-size="12.5" fill="#94a3b8">• Root LaunchDaemon 支持锁屏界面直接输密码解锁（无双实例端口冲突）</text>
+    </g>
+
+    <!-- Sunshine Box -->
+    <g transform="translate(24, 324)">
+      <rect width="537" height="122" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="18" y="28" font-size="15.5" font-weight="700" fill="#fbbf24">Sunshine 硬件串流端（:47989 / :47990 · VideoToolbox HEVC）</text>
+      <text x="18" y="55" font-size="13.5" fill="#e2e8f0">• 防 MTU 分片: packetsize = 1024（&lt; Tailscale 1280 MTU，消除丢半包掉帧）</text>
+      <text x="18" y="79" font-size="13.5" fill="#e2e8f0">• 零缓冲低延迟: vt_coder = hardware · vt_realtime = enabled · fec = 20%</text>
+      <text x="18" y="103" font-size="12.5" fill="#94a3b8">• 避坑要点: 先 bootout 再改 sunshine.conf；csrf_allowed_origins + 一键 PIN</text>
+    </g>
+
+    <!-- File & Dev Sharing Box -->
+    <g transform="translate(24, 462)">
+      <rect width="537" height="112" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+      <text x="18" y="28" font-size="15.5" font-weight="700" fill="#34d399">零网盘文件、磁盘共享 &amp; 算力协同层</text>
+      <text x="18" y="55" font-size="13.5" fill="#e2e8f0">• Taildrop 秒传: tailscale file cp &lt;file&gt; &lt;peer&gt;: （不限速 · 零中转服务器）</text>
+      <text x="18" y="79" font-size="13.5" fill="#e2e8f0">• 外置 SSD 挂载: smb://&lt;tailscale-ip&gt;/&lt;share&gt;（全局禁写 .DS_Store 提速）</text>
+      <text x="18" y="103" font-size="12.5" fill="#94a3b8">• 弱网接入 &amp; 算力: SSH (ServerAliveInterval 15) + OrbStack / 自建 GitHub CI</text>
+    </g>
+  </g>
+
+  <!-- Center Tailscale Mesh Pillar -->
+  <g transform="translate(690, 198)" filter="url(#shadow)">
+    <rect width="234" height="554" rx="18" fill="url(#cardTunnel)" stroke="#10b981" stroke-width="2"/>
+    <text x="117" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">Tailscale</text>
+    <text x="117" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a7f3d0">WireGuard P2P Mesh</text>
+    <line x1="24" y1="84" x2="210" y2="84" stroke="#34d399" stroke-width="1" opacity="0.5"/>
+
+    <text x="117" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ecfdf5">私网段与端口直连</text>
+    <text x="117" y="138" text-anchor="middle" font-size="12.5" fill="#d1fae5">100.64.0.0/10 (utun MTU 1280)</text>
+    <text x="117" y="160" text-anchor="middle" font-size="12.5" fill="#d1fae5">MagicDNS: 100.100.100.100</text>
+    <text x="117" y="182" text-anchor="middle" font-size="12.5" fill="#d1fae5">UDP :41641 · STUN :3478</text>
+
+    <rect x="18" y="210" width="198" height="162" rx="10" fill="#022c22" stroke="#34d399" stroke-width="1"/>
+    <text x="117" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">核心铁律：双端代理绕行</text>
+    <text x="117" y="262" text-anchor="middle" font-size="12.5" fill="#e2e8f0">Host + Client 必须同时排除</text>
+    <text x="117" y="284" text-anchor="middle" font-size="12.5" fill="#6ee7b7">100.64.0.0/10 &amp; +.ts.net</text>
+    <text x="117" y="306" text-anchor="middle" font-size="12.5" fill="#e2e8f0">清理过期静态 hosts 映射</text>
+    <text x="117" y="330" text-anchor="middle" font-size="12.5" fill="#fca5a5">否则主控端绕海外 DERP</text>
+    <text x="117" y="352" text-anchor="middle" font-size="12.5" fill="#fca5a5">引发 2 分钟断流假死！</text>
+
+    <rect x="18" y="394" width="198" height="134" rx="10" fill="#022c22" stroke="#22d3ee" stroke-width="1"/>
+    <text x="117" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#67e8f9">跨运营商分工准则</text>
+    <text x="117" y="450" text-anchor="middle" font-size="12.5" fill="#e2e8f0">写代码/看文字 → RustDesk</text>
+    <text x="117" y="470" text-anchor="middle" font-size="12.5" fill="#a78bfa">&lt;tailscale-ip&gt;:21118</text>
+    <text x="117" y="496" text-anchor="middle" font-size="12.5" fill="#e2e8f0">听声音/60fps → Moonlight</text>
+    <text x="117" y="516" text-anchor="middle" font-size="12.5" fill="#fbbf24">WAN 10M / LAN 35M</text>
+  </g>
+
+  <!-- Right Side: Client & Peer Nodes -->
+  <!-- Node 1: MacBook Pro -->
+  <g transform="translate(970, 176)" filter="url(#shadow)">
+    <rect width="565" height="156" rx="16" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="22" y="34" font-size="18" font-weight="800" fill="#f8fafc">随身 MacBook Pro（双向主控 &amp; 被控）</text>
+    <text x="22" y="61" font-size="13.5" fill="#e2e8f0">• 办公编码: RustDesk 直连 &lt;tailscale-ip&gt;:21118（禁输 9 位 ID 防绕中继）</text>
+    <text x="22" y="85" font-size="13.5" fill="#e2e8f0">• 音视频流: Moonlight（1440p/60FPS · 桌面绝对鼠标模式 absolutemousemode）</text>
+    <text x="22" y="109" font-size="13.5" fill="#94a3b8">• 双端代理: Clash Verge TUN 同步跑 setup 脚本排除 100.64.0.0/10</text>
+    <text x="22" y="133" font-size="13.5" fill="#34d399">• 高铁/弱网: SSH Remote-SSH (&lt;50 Kbps) + SMB / Taildrop 秒传文件</text>
+  </g>
+
+  <!-- Node 2: Old Intel iMac -->
+  <g transform="translate(970, 352)" filter="url(#shadow)">
+    <rect width="565" height="154" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="22" y="34" font-size="18" font-weight="800" fill="#f8fafc">老款 Intel iMac / MacBook（x86_64 混合架构利旧）</text>
+    <text x="22" y="61" font-size="13.5" fill="#e2e8f0">• 老机接管 M4 算力: 运行 Moonlight Universal (macOS 13+) 变身高刷终端</text>
+    <text x="22" y="85" font-size="13.5" fill="#e2e8f0">• 作为被控端: 脚本自动跳过 Sunshine 源码编译，走 RustDesk QuickSync 硬编</text>
+    <text x="22" y="109" font-size="13.5" fill="#fca5a5">• 架构避坑: Intel 节点禁用 Apple 原生屏幕共享高性能模式（会退化慢速 VNC）</text>
+    <text x="22" y="133" font-size="13.5" fill="#94a3b8">• 同桌多屏协同: 老款与 M 系列跨代同桌推荐开源 Deskflow 一套键鼠跨屏</text>
+  </g>
+
+  <!-- Node 3: iPhone / iPad -->
+  <g transform="translate(970, 526)" filter="url(#shadow)">
+    <rect width="565" height="154" rx="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <text x="22" y="34" font-size="18" font-weight="800" fill="#f8fafc">iPhone / iPad 移动终端（单手应急 + 无线副屏）</text>
+    <text x="22" y="61" font-size="13.5" fill="#e2e8f0">• iPhone 应急运维: RustDesk 填 &lt;tailscale-ip&gt;:21118 + 触控鼠标/快捷虚拟键盘</text>
+    <text x="22" y="85" font-size="13.5" fill="#e2e8f0">• iPad + 妙控键盘: Moonlight 60fps 低延迟接管 Mac 2x HiDPI 桌面</text>
+    <text x="22" y="109" font-size="13.5" fill="#e2e8f0">• 互传资料: iOS 共享菜单直发 Taildrop，移动端 Surge/Shadowrocket 同步加绕行</text>
+    <text x="22" y="133" font-size="13.5" fill="#94a3b8">• 零 iCloud/网盘限速，4G/5G 外网与咖啡馆 Wi-Fi 全自动切换直连</text>
+  </g>
+
+  <!-- Node 4: AI Agent One-Line Automation Footer -->
+  <g transform="translate(970, 700)" filter="url(#shadow)">
+    <rect width="565" height="74" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+    <text x="282" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#ecfdf5">
+      人类 &amp; AI Agent（Claude Code / Codex / Cursor）通用一键落地
+    </text>
+    <text x="282" y="55" text-anchor="middle" font-size="12.5" fill="#a7f3d0">
+      setup-mac-remote-mesh.sh --headless-hidpi  &amp;&amp;  pair-sunshine-pin.sh &lt;PIN&gt;
+    </text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="650" y1="310" x2="684" y2="310" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <line x1="684" y1="450" x2="650" y2="450" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrowCyan)"/>
+
+  <line x1="924" y1="256" x2="964" y2="256" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrowCyan)"/>
+  <line x1="924" y1="430" x2="964" y2="430" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <line x1="924" y1="600" x2="964" y2="600" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <!-- Clean Footer Caption -->
+  <text x="800" y="802" text-anchor="middle" font-size="13" fill="#64748b">
+    开源仓库：github.com/madlouse/mac-remote-mesh · 全部连接示例 IP 使用 RFC 6598 保留网段 100.64.0.0/10
+  </text>
+</svg>

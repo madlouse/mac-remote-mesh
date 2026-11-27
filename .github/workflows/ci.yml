@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sanitize-and-test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run sanitization gate
+        run: python3 scripts/check_sanitization.py
+      - name: Check bash syntax
+        run: bash -n scripts/*.sh
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+  verify-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run sanitization gate
+        run: python3 scripts/check_sanitization.py
+      - name: Check bash syntax and script help paths
+        run: |
+          bash -n scripts/*.sh
+          bash scripts/setup-mac-remote-mesh.sh --help
+          bash scripts/pair-sunshine-pin.sh --help
+          bash scripts/doctor-remote-mesh.sh --help
+          bash scripts/remove-uuremote.sh --help
+      - name: Run unit tests on macOS
+        run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/>
+    </marker>
+    <g id="pillOk">
+      <rect width="74" height="26" rx="13" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+      <text x="37" y="17.5" text-anchor="middle" font-size="12" font-weight="800" fill="#6ee7b7">必装</text>
+    </g>
+    <g id="pillProxy">
+      <rect width="98" height="26" rx="13" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+      <text x="49" y="17.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fde047">有代理必加</text>
+    </g>
+    <g id="pillSkip">
+      <rect width="92" height="26" rx="13" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+      <text x="46" y="17.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#94a3b8">无需安装</text>
+    </g>
+    <g id="pillOpt">
+      <rect width="92" height="26" rx="13" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+      <text x="46" y="17.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a5b4fc">按需可选</text>
+    </g>
+  </defs>
+
+  <rect width="1600" height="980" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="800" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#f8fafc">
+    施工前总览：7 大组件角色、上下游依赖与多设备安装矩阵
+  </text>
+  <text x="800" y="82" text-anchor="middle" font-size="15.5" font-weight="500" fill="#94a3b8">
+    人先看懂每个零件管什么、按什么顺序装；Agent 据此决定每台机器装哪些、跳过哪些
+  </text>
+
+  <!-- Section 1: Upstream -> Downstream Pipeline -->
+  <g transform="translate(50, 108)" filter="url(#shadow)">
+    <rect width="1500" height="170" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="15" font-weight="800" fill="#38bdf8">上下游依赖流（必须按从左到右的顺序打底，下游才能生效）</text>
+
+    <g transform="translate(24, 48)">
+      <rect width="322" height="102" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+      <text x="161" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#ecfdf5">Layer 1 · 网络与绕行层</text>
+      <text x="161" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">Tailscale + 双端代理绕行规则</text>
+      <text x="161" y="76" text-anchor="middle" font-size="12" fill="#d1fae5">先修通 22ms P2P 私网 (100.64.0.0/10)</text>
+      <text x="161" y="94" text-anchor="middle" font-size="11.5" fill="#fde047">供给上游：所有远控 / 文件 / SSH 通道</text>
+    </g>
+
+    <line x1="350" y1="99" x2="378" y2="99" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <g transform="translate(384, 48)">
+      <rect width="332" height="102" rx="12" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="166" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#eff6ff">Layer 2 · 虚拟画布保活层</text>
+      <text x="166" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#93c5fd">BetterDisplay 2x + caffeinate</text>
+      <text x="166" y="76" text-anchor="middle" font-size="12" fill="#dbeafe">无头主机注入 2880×1800 Retina 屏并保活</text>
+      <text x="166" y="94" text-anchor="middle" font-size="11.5" fill="#fde047">供给下游：RustDesk &amp; Sunshine 抓帧源</text>
+    </g>
+
+    <line x1="720" y1="99" x2="748" y2="99" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <g transform="translate(754, 48)">
+      <rect width="376" height="102" rx="12" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="188" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#faf5ff">Layer 3 · 双引擎远控层（分工互补）</text>
+      <text x="188" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d8b4fe">RustDesk :21118 (90% 编码/文字)</text>
+      <text x="188" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">+ Sunshine/Moonlight (10% 60fps音画)</text>
+      <text x="188" y="94" text-anchor="middle" font-size="11.5" fill="#e9d5ff">各自通过 Layer 1 直连传输 Layer 2 画面</text>
+    </g>
+
+    <line x1="1134" y1="99" x2="1162" y2="99" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <g transform="translate(1168, 48)">
+      <rect width="308" height="102" rx="12" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="154" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#ecfeff">Layer 4 · 共享与兜底层</text>
+      <text x="154" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#67e8f9">Taildrop + SMB + SSH</text>
+      <text x="154" y="76" text-anchor="middle" font-size="12" fill="#cbd5e1">大文件秒传 · 外置磁盘挂载 · 极弱网 CLI</text>
+      <text x="154" y="94" text-anchor="middle" font-size="11.5" fill="#fde047">复用 Layer 1 隧道，无需额外第三方网盘</text>
+    </g>
+  </g>
+
+  <!-- Section 2: Detailed Component Table -->
+  <g transform="translate(50, 302)" filter="url(#shadow)">
+    <rect width="1500" height="638" rx="18" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Header Row (h=54) -->
+    <rect width="1500" height="54" rx="18" fill="#1e293b"/>
+    <rect y="36" width="1500" height="18" fill="#1e293b"/>
+    <line x1="0" y1="54" x2="1500" y2="54" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Column X boundaries:
+      Col1: 0..210
+      Col2: 210..520
+      Col3: 520..815  (wider 295px for clear text fit)
+      Col4: 815..935  (center 875)
+      Col5: 935..1055 (center 995)
+      Col6: 1055..1180 (center 1117)
+      Col7: 1180..1300 (center 1240)
+      Col8: 1300..1500
+    -->
+    <g stroke="#334155" stroke-width="1" opacity="0.65">
+      <line x1="210" y1="0" x2="210" y2="638"/>
+      <line x1="520" y1="0" x2="520" y2="638"/>
+      <line x1="815" y1="0" x2="815" y2="638"/>
+      <line x1="935" y1="0" x2="935" y2="638"/>
+      <line x1="1055" y1="0" x2="1055" y2="638"/>
+      <line x1="1180" y1="0" x2="1180" y2="638"/>
+      <line x1="1300" y1="0" x2="1300" y2="638"/>
+    </g>
+
+    <text x="18" y="34" font-size="14.5" font-weight="800" fill="#f8fafc">组件名称</text>
+    <text x="226" y="34" font-size="14.5" font-weight="800" fill="#f8fafc">核心作用（管什么）</text>
+    <text x="536" y="34" font-size="14.5" font-weight="800" fill="#f8fafc">上下游依赖关系</text>
+    <text x="875" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#93c5fd">无头主机</text>
+    <text x="875" y="44" text-anchor="middle" font-size="11.5" fill="#cbd5e1">Mac mini M4</text>
+    <text x="995" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#c4b5fd">主控本</text>
+    <text x="995" y="44" text-anchor="middle" font-size="11.5" fill="#cbd5e1">MacBook</text>
+    <text x="1117" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fcd34d">老 Intel Mac</text>
+    <text x="1117" y="44" text-anchor="middle" font-size="11.5" fill="#cbd5e1">x86_64 利旧</text>
+    <text x="1240" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#67e8f9">iPhone/iPad</text>
+    <text x="1240" y="44" text-anchor="middle" font-size="11.5" fill="#cbd5e1">iOS / iPadOS</text>
+    <text x="1316" y="34" font-size="14.5" font-weight="800" fill="#fca5a5">漏配 / 顺序反后果</text>
+
+    <!-- Row dividers -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="0" y1="137" x2="1500" y2="137"/>
+      <line x1="0" y1="220" x2="1500" y2="220"/>
+      <line x1="0" y1="303" x2="1500" y2="303"/>
+      <line x1="0" y1="386" x2="1500" y2="386"/>
+      <line x1="0" y1="469" x2="1500" y2="469"/>
+      <line x1="0" y1="552" x2="1500" y2="552"/>
+    </g>
+
+    <!-- Row 1: Tailscale -->
+    <g transform="translate(0, 54)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#34d399">1. Tailscale</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">WireGuard 组网底座</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">分配固定私网 IP，跨网 P2P 打洞直连</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">兼做 Taildrop 无网盘秒传底层通道</text>
+      <text x="536" y="34" font-size="13" fill="#a7f3d0">最底层基座 → 供给全部远控/SMB/SSH</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">依赖下方「代理绕行规则」避免走中继</text>
+      <use href="#pillOk" x="838" y="28"/>
+      <use href="#pillOk" x="958" y="28"/>
+      <use href="#pillOk" x="1080" y="28"/>
+      <use href="#pillOk" x="1203" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">只能同局域网连；出门</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">立刻无法穿透内网访问</text>
+    </g>
+
+    <!-- Row 2: 双端代理绕行规则 -->
+    <g transform="translate(0, 137)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#fde047">2. 代理绕行规则</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">Clash/Mihomo/Surge</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">TUN 放行 100.64.0.0/10 与 UDP :41641</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">清过期 hosts，MagicDNS 指 100.100.100.100</text>
+      <text x="536" y="34" font-size="13" fill="#fde047">保护 Tailscale 隧道不绕去机场节点</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">主控端与被控端必须双侧同时配</text>
+      <use href="#pillProxy" x="826" y="28"/>
+      <use href="#pillProxy" x="946" y="28"/>
+      <use href="#pillProxy" x="1068" y="28"/>
+      <use href="#pillProxy" x="1191" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">每 2 分钟断流切 DERP</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">导致远控画面彻底冻死！</text>
+    </g>
+
+    <!-- Row 3: BetterDisplay + caffeinate -->
+    <g transform="translate(0, 220)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#38bdf8">3. BetterDisplay</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">+ caffeinate -d -i</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">无外接屏创建 1440×900 @ 2x HiDPI</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">物理 2880×1800 画布 + 锁系统不熄屏</text>
+      <text x="536" y="34" font-size="13" fill="#93c5fd">替掉 UU 虚拟屏 → 喂给远控引擎</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">先确认 Online: Yes 再卸载 UU 远程</text>
+      <rect x="828" y="28" width="94" height="26" rx="13" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="875" y="45.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">无头必装</text>
+      <use href="#pillSkip" x="949" y="28"/>
+      <use href="#pillSkip" x="1071" y="28"/>
+      <use href="#pillSkip" x="1194" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">先删 UU 直接零显示器黑</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">屏；不设 2x 字体就会糊</text>
+    </g>
+
+    <!-- Row 4: RustDesk (:21118) -->
+    <g transform="translate(0, 303)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#a78bfa">4. RustDesk</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">直连 :21118 + H264</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">写代码/看文档/终端/锁屏解锁/剪贴板主力</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">静态锐化 + 硬光标 0 延迟 + 双向传文件</text>
+      <text x="536" y="34" font-size="13" fill="#d8b4fe">走 Tailscale :21118，采 Layer 2 画面帧</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">全端通用，支持 arm64 与 Intel QuickSync</text>
+      <use href="#pillOk" x="838" y="28"/>
+      <use href="#pillOk" x="958" y="28"/>
+      <use href="#pillOk" x="1080" y="28"/>
+      <use href="#pillOk" x="1203" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">错输 9 位 ID 走公网中</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">继卡成 PPT；漏权限点不动</text>
+    </g>
+
+    <!-- Row 5: Sunshine Server -->
+    <g transform="translate(0, 386)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#fbbf24">5. Sunshine (被控)</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">packetsize=1024</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">M 系列 VideoToolbox 硬编推送音视频流</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">60fps + 系统声音同步 + 抗 1280 MTU 分片</text>
+      <text x="536" y="34" font-size="13" fill="#fde68a">只跑在 M 系列被控端 → 推给 Moonlight</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">改配置必须先 bootout，用 Keychain 配 PIN</text>
+      <rect x="828" y="28" width="94" height="26" rx="13" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="875" y="45.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fcd34d">arm64 必装</text>
+      <use href="#pillOpt" x="949" y="28"/>
+      <rect x="1066" y="28" width="102" height="26" rx="13" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+      <text x="1117" y="45.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">跳过(x86_64)</text>
+      <use href="#pillSkip" x="1194" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">不调 1024 包长会分片</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">丢帧；Web 配对 403 报错</text>
+    </g>
+
+    <!-- Row 6: Moonlight Client -->
+    <g transform="translate(0, 469)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#fb923c">6. Moonlight (主控)</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">absolutemousemode</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">60fps 接管音画，让老 iMac 变高刷终端</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">外网限 10Mbps 防塞满上行；内网 35Mbps</text>
+      <text x="536" y="34" font-size="13" fill="#fed7aa">消费端 ← 连接任意 arm64 Sunshine 节点</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">看密集红蓝代码时优先切回 RustDesk</text>
+      <use href="#pillSkip" x="829" y="28"/>
+      <use href="#pillOk" x="958" y="28"/>
+      <rect x="1071" y="28" width="92" height="26" rx="13" fill="#431407" stroke="#fb923c" stroke-width="1.2"/>
+      <text x="1117" y="45.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">利旧必装</text>
+      <rect x="1190" y="28" width="100" height="26" rx="13" fill="#431407" stroke="#fb923c" stroke-width="1.2"/>
+      <text x="1240" y="45.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">iPad 强推</text>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">漏开绝对鼠标指针漂移；</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">外网开 80M 反把鼠标卡死</text>
+    </g>
+
+    <!-- Row 7: Taildrop / SMB / SSH / Deskflow -->
+    <g transform="translate(0, 552)">
+      <text x="18" y="34" font-size="14.5" font-weight="800" fill="#22d3ee">7. SMB / SSH / 协同</text>
+      <text x="18" y="56" font-size="12" fill="#94a3b8">macOS 原生 + 开源</text>
+      <text x="226" y="34" font-size="13.5" fill="#e2e8f0">Cmd+K 跨网挂外置 SSD + 高铁 50Kbps SSH</text>
+      <text x="226" y="56" font-size="12" fill="#94a3b8">禁网络盘写 .DS_Store + 同桌 Deskflow 键鼠</text>
+      <text x="536" y="34" font-size="13" fill="#a5f3fc">直接跑在 Tailscale 隧道上，零额外软件费</text>
+      <text x="536" y="56" font-size="12" fill="#94a3b8">替代坚果云/网盘（再省 ~1GB 同步盘内存）</text>
+      <rect x="826" y="28" width="98" height="26" rx="13" fill="#083344" stroke="#22d3ee" stroke-width="1.2"/>
+      <text x="875" y="45.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#67e8f9">开 SMB/SSH</text>
+      <use href="#pillOpt" x="949" y="28"/>
+      <use href="#pillOpt" x="1071" y="28"/>
+      <use href="#pillOpt" x="1194" y="28"/>
+      <text x="1316" y="34" font-size="12.5" fill="#fca5a5">未禁 .DS_Store 跨网点进</text>
+      <text x="1316" y="56" font-size="12.5" fill="#fca5a5">大目录 Finder 转圈卡半天</text>
+    </g>
+  </g>
+
+  <text x="800" y="965" text-anchor="middle" font-size="13" fill="#64748b">
+    脚本 scripts/setup-mac-remote-mesh.sh 会自动识别 arm64 / x86_64 与是否带 --headless-hidpi，按此矩阵自动增删组件
+  </text>
+</svg>

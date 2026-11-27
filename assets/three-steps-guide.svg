@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" width="1600" height="680" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arrowStep" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L11,4 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="800" y="52" text-anchor="middle" font-size="31" font-weight="900" fill="#f8fafc">
+    把大象装进冰箱只要 3 步：人类 &amp; AI Agent 极简落地路线图
+  </text>
+  <text x="800" y="86" text-anchor="middle" font-size="16" font-weight="500" fill="#94a3b8">
+    全过程只需 ~5 分钟 · 不懂底层 YAML/TOML？把第 2 步仓库地址甩给 AI Agent 即可全自动完成
+  </text>
+
+  <!-- Step 1 Card -->
+  <g transform="translate(55, 126)" filter="url(#shadow)">
+    <rect width="456" height="456" rx="20" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+    <rect width="456" height="72" rx="20" fill="#065f46"/>
+    <rect y="48" width="456" height="24" fill="#065f46"/>
+    <circle cx="44" cy="36" r="20" fill="#34d399"/>
+    <text x="44" y="43" text-anchor="middle" font-size="20" font-weight="900" fill="#022c22">1</text>
+    <text x="80" y="34" font-size="20" font-weight="900" fill="#ffffff">开门 · 修通直连血管</text>
+    <text x="80" y="57" font-size="13" font-weight="600" fill="#a7f3d0">约 2 分钟 · 全设备同网段 &amp; 双端代理绕行</text>
+
+    <g transform="translate(24, 96)">
+      <rect width="408" height="96" rx="12" fill="#022c22" stroke="#059669" stroke-width="1"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#6ee7b7">1. 登录同一个 Tailscale 账号</text>
+      <text x="16" y="54" font-size="13.5" fill="#e2e8f0">• Mac / 老 Intel iMac / iPhone / iPad 全装上</text>
+      <text x="16" y="78" font-size="13.5" fill="#e2e8f0">• 每台都会分到一个专属的 100.64.x.y 地址</text>
+    </g>
+
+    <g transform="translate(24, 210)">
+      <rect width="408" height="128" rx="12" fill="#022c22" stroke="#fbbf24" stroke-width="1.2"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#fde047">2. 关键避坑：主控 &amp; 被控双端加绕行</text>
+      <text x="16" y="54" font-size="13.5" fill="#e2e8f0">• 开了 Clash / Mihomo / Surge 的设备上：</text>
+      <text x="16" y="78" font-size="13.5" fill="#a7f3d0">  Mac 端交给第 2 步脚本全自动修补</text>
+      <text x="16" y="102" font-size="13.5" fill="#a7f3d0">  手机/iPad 粘贴 configs/proxy-tailscale-bypass.conf</text>
+    </g>
+
+    <g transform="translate(24, 356)">
+      <rect width="408" height="74" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <circle cx="26" cy="24" r="8" fill="#10b981"/>
+      <circle cx="26" cy="24" r="3.5" fill="#022c22"/>
+      <text x="42" y="29" font-size="14" font-weight="800" fill="#f8fafc">本步验收标准</text>
+      <text x="16" y="55" font-size="13" fill="#94a3b8">tailscale ping &lt;目标&gt; 显示 direct (~22ms)，无中继</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="517" y1="354" x2="559" y2="354" stroke="#34d399" stroke-width="4" marker-end="url(#arrowStep)"/>
+
+  <!-- Step 2 Card -->
+  <g transform="translate(572, 126)" filter="url(#shadow)">
+    <rect width="456" height="456" rx="20" fill="#0f172a" stroke="#3b82f6" stroke-width="2.5"/>
+    <rect width="456" height="72" rx="20" fill="#1e3a8a"/>
+    <rect y="48" width="456" height="24" fill="#1e3a8a"/>
+    <circle cx="44" cy="36" r="20" fill="#60a5fa"/>
+    <text x="44" y="43" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">2</text>
+    <text x="80" y="34" font-size="20" font-weight="900" fill="#ffffff">装大象 · 一键配齐画布与引擎</text>
+    <text x="80" y="57" font-size="13" font-weight="600" fill="#bfdbfe">约 2 分钟 · 丢给 AI Agent 或跑一行脚本</text>
+
+    <g transform="translate(24, 96)">
+      <rect width="408" height="114" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="1"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#93c5fd">方式 A（最省心）：直接发给 AI Agent</text>
+      <text x="16" y="54" font-size="13" fill="#e2e8f0">告诉 Claude Code / Codex / Cursor：</text>
+      <text x="16" y="78" font-size="12.5" font-weight="700" fill="#fde047">“克隆 madlouse/mac-remote-mesh，按</text>
+      <text x="16" y="99" font-size="12.5" font-weight="700" fill="#fde047"> AGENTS.md 帮这台 Mac 自动配好远程与绕行”</text>
+    </g>
+
+    <g transform="translate(24, 226)">
+      <rect width="408" height="112" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#7dd3fc">方式 B（一行命令）：终端直接执行</text>
+      <text x="16" y="54" font-size="12.5" fill="#94a3b8"># 无外接屏 Mac mini（自动建 2x HiDPI 屏）：</text>
+      <text x="16" y="75" font-size="12.5" font-weight="700" fill="#6ee7b7">bash scripts/setup-mac-remote-mesh.sh --headless-hidpi</text>
+      <text x="16" y="99" font-size="12.5" fill="#cbd5e1"># 笔记本 / 有屏 Mac：去掉 --headless-hidpi 即可</text>
+    </g>
+
+    <g transform="translate(24, 356)">
+      <rect width="408" height="74" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <rect x="18" y="16" width="16" height="16" rx="4" fill="#3b82f6"/>
+      <text x="26" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">5</text>
+      <text x="42" y="29" font-size="14" font-weight="800" fill="#f8fafc">自动做完的 5 件事</text>
+      <text x="16" y="55" font-size="12.5" fill="#94a3b8">2x 虚拟屏 · :21118 直连 · 1024 防分片 · 绝对鼠标 · 代理绕行</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="1034" y1="354" x2="1076" y2="354" stroke="#34d399" stroke-width="4" marker-end="url(#arrowStep)"/>
+
+  <!-- Step 3 Card -->
+  <g transform="translate(1089, 126)" filter="url(#shadow)">
+    <rect width="456" height="456" rx="20" fill="#0f172a" stroke="#a855f7" stroke-width="2.5"/>
+    <rect width="456" height="72" rx="20" fill="#581c87"/>
+    <rect y="48" width="456" height="24" fill="#581c87"/>
+    <circle cx="44" cy="36" r="20" fill="#c084fc"/>
+    <text x="44" y="43" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">3</text>
+    <text x="80" y="34" font-size="20" font-weight="900" fill="#ffffff">关门 · 连上即用 &amp; 安全拆旧</text>
+    <text x="80" y="57" font-size="13" font-weight="600" fill="#e9d5ff">约 1 分钟 · 授权限、输对地址、卸载 UU</text>
+
+    <g transform="translate(24, 96)">
+      <rect width="408" height="96" rx="12" fill="#2e1065" stroke="#9333ea" stroke-width="1"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#e9d5ff">1. 写代码 / 看图（RustDesk 主力）</text>
+      <text x="16" y="54" font-size="13.5" fill="#f3e8ff">• 禁输 9 位 ID！直接填：&lt;tailscale-ip&gt;:21118</text>
+      <text x="16" y="78" font-size="13" fill="#cbd5e1">• 勾选被控机「屏幕录制 + 辅助功能」并设固定密码</text>
+    </g>
+
+    <g transform="translate(24, 210)">
+      <rect width="408" height="128" rx="12" fill="#2e1065" stroke="#f59e0b" stroke-width="1"/>
+      <text x="16" y="28" font-size="15" font-weight="800" fill="#fcd34d">2. 影音高刷 + 传文件 + 卸载 UU</text>
+      <text x="16" y="54" font-size="13" fill="#f3e8ff">• 听声跑一行配 PIN：pair-sunshine-pin.sh &lt;4位PIN&gt;</text>
+      <text x="16" y="78" font-size="13" fill="#f3e8ff">• 传文件用 Taildrop / Finder Cmd+K 连 smb://&lt;ip&gt;</text>
+      <text x="16" y="103" font-size="13" font-weight="700" fill="#6ee7b7">• 实测丝滑后跑：sudo bash scripts/remove-uuremote.sh</text>
+    </g>
+
+    <g transform="translate(24, 356)">
+      <rect width="408" height="74" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <path d="M26 16 L34 19.5 V26 C34 30.5 30.5 33.5 26 35 C21.5 33.5 18 30.5 18 26 V19.5 Z" fill="#34d399"/>
+      <text x="42" y="29" font-size="14" font-weight="800" fill="#34d399">防黑屏兜底保障</text>
+      <text x="16" y="55" font-size="13" fill="#94a3b8">若未检测到 BetterDisplay Online: Yes，卸载脚本自动拒删</text>
+    </g>
+  </g>
+
+  <!-- Bottom Quick Check Bar -->
+  <g transform="translate(55, 606)" filter="url(#shadow)">
+    <rect width="1490" height="54" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <text x="745" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">
+      口诀总结：先装网绕代理（第1步） → 一行脚本/Agent 配齐 2x 屏与双引擎（第2步） → 填 IP:21118 验收后卸 UU（第3步）
+    </text>
+  </g>
+</svg>
