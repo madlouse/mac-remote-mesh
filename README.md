@@ -230,7 +230,9 @@ defaults delete com.apple.desktopservices DSDontWriteNetworkStores 2>/dev/null |
 | 故障现象 | 根因定位 | 10 秒修复动作 |
 | --- | --- | --- |
 | **连上看得见桌面但鼠标点不动 / 锁屏界面输不了密码** | 缺「辅助功能」权限，或未启用 RustDesk 系统级 Service | 隐私设置同时勾「屏幕录制 & 辅助功能」；被控机 RustDesk 设置点击启用系统 Service |
-| **远控几分钟后画面彻底冻死、切网卡才恢复** | 主控或被控一侧开代理 TUN 未绕行（或 iOS 代理顶掉 Tailscale VPN） | 两端跑本脚本或导入 [`configs/proxy-tailscale-bypass.conf`](configs/proxy-tailscale-bypass.conf)，排查无 `hosts:` `.ts.net` |
+| **连带 `tag:` 主机正常，连未打 Tag 个人电脑 `:21118` 瞬间报 `error: reset by peer`** | Tailscale ACL 仅放行了带 Tag 主机，未打 Tag 的个人设备 `PacketFilter: []` 拦截了入站 WireGuard 包（`tstun_in_from_wg_drop_filter` 递增） | **不要**给随身 MacBook 打 `tag:` 或开 `Subnets`（会破坏 Taildrop）；到 Tailscale Admin `acls/file` 在 `grants`/`acls` 中放行 `autogroup:member` 互访 |
+| **远控几分钟后画面彻底冻死、切网卡才恢复** | 主控或被控一侧开代理 TUN 未绕行（或使用自定义 Clash `Script.js` 动态改写了 `fake-ip-filter`/路由，或 iOS 代理顶掉 Tailscale VPN） | 两端跑本脚本或导入 [`configs/proxy-tailscale-bypass.conf`](configs/proxy-tailscale-bypass.conf)；若有动态 `Script.js`，显式豁免 `ts.net`、`tailscale.io`、`tailscale.com`、`rustdesk.com` 并保留 `+.ts.net -> 100.100.100.100` |
+| **RustDesk `local-ip-addr` 显示 `198.18.0.1` Fake-IP** | 开启代理 TUN 虚拟网卡时 RustDesk 自动捕获了 Fake-IP 网段地址 | 主控端连接时显式在地址栏填被控机 **`<tailscale-ip>:21118`**（不依赖局域网发现），必要时停用服务后清理该项配置 |
 | **Moonlight 配对报 `403 CSRF` 或外网卡顿/模糊** | Tailscale 后装未重跑刷新 IP、包长未压 1024、或看代码误用 YUV 4:2:0 | 登录 Tailscale 后重跑 `setup --no-brew-update` + 用 `pair-sunshine-pin.sh`；写码切 **RustDesk `:21118`** |
 
 ---
