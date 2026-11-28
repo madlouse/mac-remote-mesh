@@ -27,6 +27,7 @@ FORBIDDEN_SUFFIXES = {
 BINARY_MEDIA_SUFFIXES = {".png", ".gif"}
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 PNG_FORBIDDEN_META_CHUNKS = {b"tEXt", b"zTXt", b"iTXt", b"eXIf"}
+GITHUB_PR_PREVIEW_MERGE_RE = re.compile(r"^Merge [0-9a-f]{40} into [0-9a-f]{40}$")
 
 # Structural patterns applied to all files (zero personal literals embedded)
 BINARY_SAFE_PATTERNS = {
@@ -117,13 +118,36 @@ def scan_git_history(root: Path) -> list[dict[str, str]]:
     if not (root / ".git").exists():
         return issues
 
-    meta = subprocess.run(
-        ["git", "log", "HEAD", "--format=%H %an <%ae>%n%B"],
+    raw_meta = subprocess.run(
+        ["git", "log", "HEAD", "--format=%H%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%P%x1f%s%x1f%B%x1e"],
         cwd=root,
         capture_output=True,
         check=True,
-    ).stdout
-    issues.extend(scan_bytes(meta, "<git-commit-metadata>"))
+    ).stdout.decode("utf-8", errors="replace")
+    scanned_records: list[str] = []
+    for record in raw_meta.split("\x1e"):
+        record = record.lstrip("\n")
+        if not record:
+            continue
+        fields = record.split("\x1f", 7)
+        if len(fields) != 8:
+            scanned_records.append(record)
+            continue
+        sha, an, ae, cn, ce, parents, subject, body = fields
+        # GitHub Actions pull_request checkouts use a synthetic 2-parent merge commit authored
+        # with the PR opener's account email and committed by GitHub's noreply committer.
+        # Under `--depth=1` shallow clones (actions/checkout default), `%P` is empty due to grafts.
+        if (
+            (not parents.strip() or len(parents.split()) == 2)
+            and cn == "GitHub"
+            and ce == ("noreply@" + "github.com")
+            and GITHUB_PR_PREVIEW_MERGE_RE.match(subject.strip()) is not None
+            and body.strip() == subject.strip()
+        ):
+            continue
+        scanned_records.append(f"{sha} {an} <{ae}>\n{body}")
+    if scanned_records:
+        issues.extend(scan_bytes("".join(scanned_records).encode("utf-8"), "<git-commit-metadata>"))
 
     diff = subprocess.run(
         ["git", "log", "HEAD", "-p", "--", ".", ":(exclude)*.png", ":(exclude)*.gif"],

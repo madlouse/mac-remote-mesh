@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
-from check_sanitization import scan_bytes, scan_repo  # noqa: E402
+from check_sanitization import scan_bytes, scan_git_history, scan_repo  # noqa: E402
 from patch_mesh_configs import (  # noqa: E402
     patch_clash_yaml_text,
     patch_rustdesk_toml_text,
@@ -338,6 +338,72 @@ class MeshConfigAndScriptsTests(unittest.TestCase):
         )
         png_rules = {i["rule"] for i in scan_bytes(png_meta, "img.png")}
         self.assertIn("png-metadata-tEXt", png_rules)
+
+    def test_sanitization_skips_only_synthetic_github_pr_preview_merge_commits(self):
+        import os
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            base_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "bot",
+                "GIT_AUTHOR_EMAIL": "1+bot@users.noreply.github.com",
+                "GIT_COMMITTER_NAME": "bot",
+                "GIT_COMMITTER_EMAIL": "1+bot@users.noreply.github.com",
+            }
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, env=base_env, check=True, capture_output=True)
+            (repo / "README.md").write_text("clean\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=repo, env=base_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=repo, env=base_env, check=True, capture_output=True)
+            base_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+
+            subprocess.run(["git", "checkout", "-b", "feat"], cwd=repo, env=base_env, check=True, capture_output=True)
+            (repo / "feat.txt").write_text("clean feat\n", encoding="utf-8")
+            subprocess.run(["git", "add", "feat.txt"], cwd=repo, env=base_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "feat commit"], cwd=repo, env=base_env, check=True, capture_output=True)
+            head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+
+            # Synthetic 2-parent GitHub PR preview merge commit must be skipped
+            subprocess.run(["git", "checkout", "main"], cwd=repo, env=base_env, check=True, capture_output=True)
+            synth_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "dev" + "@company.org",
+                "GIT_COMMITTER_NAME": "GitHub",
+                "GIT_COMMITTER_EMAIL": "noreply" + "@github.com",
+            }
+            subprocess.run(
+                ["git", "merge", "--no-ff", "-m", f"Merge {head_sha} into {base_sha}", "feat"],
+                cwd=repo,
+                env=synth_env,
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(scan_git_history(repo), [])
+
+            # Shallow clone (`--depth=1`, as in actions/checkout default) omits `%P` due to graft
+            shallow_repo = Path(tmp) / "shallow_repo"
+            subprocess.run(
+                ["git", "clone", "--depth=1", f"file://{repo}", str(shallow_repo)],
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(scan_git_history(shallow_repo), [])
+
+            # Real commit with a personal email must still be flagged
+            real_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "dev" + "@company.org",
+                "GIT_COMMITTER_NAME": "Tester",
+                "GIT_COMMITTER_EMAIL": "dev" + "@company.org",
+            }
+            (repo / "next.txt").write_text("next\n", encoding="utf-8")
+            subprocess.run(["git", "add", "next.txt"], cwd=repo, env=real_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "real commit"], cwd=repo, env=real_env, check=True, capture_output=True)
+            rules = {i["rule"] for i in scan_git_history(repo)}
+            self.assertIn("personal-email", rules)
 
     def test_setup_bootstraps_clt_and_homebrew_and_installs_headless_stack(self):
         with tempfile.TemporaryDirectory() as tmp:
