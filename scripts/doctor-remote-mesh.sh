@@ -56,6 +56,24 @@ if [ -n "$TS_BIN" ]; then
   if [ "$RELAY_PEERS" -gt 0 ]; then
     echo "[WARN] One or more active peers are using DERP relay instead of direct P2P (check proxy TUN rules on BOTH sides)."
   fi
+  NETMAP_STATUS="$("$TS_BIN" debug netmap 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+pf = d.get("PacketFilter")
+pfr = d.get("PacketFilterRules")
+if isinstance(pf, list) and len(pf) == 0 and not pfr:
+    print("EMPTY")
+elif (isinstance(pf, list) and len(pf) > 0) or pfr:
+    print("ACTIVE")
+' 2>/dev/null || true)"
+  if [ "$NETMAP_STATUS" = "EMPTY" ]; then
+    echo "[WARN] Tailscale ACL PacketFilter is empty (inbound traffic dropped; peers connecting to :21118 may hit 'error: reset by peer' — allow autogroup:member in https://console.tailscale.com/admin/acls/file)."
+  elif [ "$NETMAP_STATUS" = "ACTIVE" ]; then
+    echo "[OK]   Tailscale ACL PacketFilter active (inbound rules present)."
+  fi
 else
   echo "[WARN] Tailscale CLI not found."
 fi
@@ -105,6 +123,9 @@ if [ -f "$RD_TOML" ]; then
   else
     echo "[WARN] RustDesk2.toml: missing direct-server='Y' or direct-access-port='21118'."
   fi
+  if grep -Eq "local-ip-addr[[:space:]]*=[[:space:]]*['\"]?198\.18\." "$RD_TOML"; then
+    echo "[WARN] RustDesk2.toml local-ip-addr points to Clash Fake-IP (198.18.x.x); connect explicitly via <tailscale-ip>:21118."
+  fi
 else
   echo "[WARN] RustDesk2.toml not initialized yet."
 fi
@@ -131,6 +152,9 @@ if [ "$ARCH" = "arm64" ]; then
       echo "[OK]   Sunshine: packetsize=1024 (Tailscale 1280 MTU safe) + vt_realtime=enabled."
     else
       echo "[WARN] Sunshine: missing packetsize=1024 or vt_realtime=enabled."
+    fi
+    if ! grep -q "fec_percentage = 20" "$SUN_CONF"; then
+      echo "[WARN] Sunshine: missing fec_percentage=20 (recommended for Tailscale WAN packet-loss recovery)."
     fi
     if grep -q "csrf_allowed_origins" "$SUN_CONF"; then
       if [ -n "$TS_IP" ] && ! grep -q "https://${TS_IP}:47990" "$SUN_CONF"; then

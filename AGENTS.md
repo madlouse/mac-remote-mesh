@@ -75,14 +75,16 @@ What `setup-mac-remote-mesh.sh` automates:
 
 ### Phase 4 — Interactive Pause Points & Zero-Browser Pairing
 Ask the user to complete these GUI steps before final verification:
-1. **Tailscale Login Gate**: If `doctor` or `setup` warns `Tailscale is not signed in yet` (empty `TS_IP`), run `open -a Tailscale`, wait for the user to sign in, then **re-run the exact same `setup-mac-remote-mesh.sh --no-brew-update ...` command** so `sunshine.conf` captures `https://<tailscale-ip>:47990` in `csrf_allowed_origins`!
+1. **Tailscale Login & ACL Gate**:
+   - If `doctor` or `setup` warns `Tailscale is not signed in yet` (empty `TS_IP`), run `open -a Tailscale`, wait for the user to sign in, then **re-run the exact same `setup-mac-remote-mesh.sh --no-brew-update ...` command** so `sunshine.conf` captures `https://<tailscale-ip>:47990` in `csrf_allowed_origins`!
+   - If `doctor` or `setup` warns `Tailscale ACL PacketFilter is empty` (common when servers use `tag:...` while personal laptops remain untagged member devices), **never** add `tag:...` or `Subnets` to personal laptops (which breaks Taildrop); ask the user to allow `autogroup:member` in `https://console.tailscale.com/admin/acls/file`.
 2. **macOS SIP Privacy Permissions**: Approve **Screen Recording** and **Accessibility** for `RustDesk`, `Sunshine` (`arm64`), and `BetterDisplay` (if headless).
-3. **RustDesk Service & Password**: Inside `RustDesk -> Settings`, set a **permanent password**, and (if lockscreen password unlock is needed on a host) click **Enable Service** to install `/Library/LaunchDaemons/com.carriez.RustDesk_service.plist`.
+3. **RustDesk Service & Password**: Inside `RustDesk -> Settings`, set a **permanent password**, and (if lockscreen password unlock is needed on a host) click **Enable Service** to install `/Library/LaunchDaemons/com.carriez.RustDesk_service.plist`. Always instruct clients to dial `<tailscale-ip>:21118` explicitly (ignoring any `198.18.x.x` Fake-IP in `RustDesk2.toml`).
 4. **Moonlight PIN Pairing** (after user clicks host in Moonlight):
    ```bash
    bash scripts/pair-sunshine-pin.sh <4-digit-PIN> "<Client-Name>"
    ```
-5. **Client-Side Proxy Bypass**: Remind the user to run `setup-mac-remote-mesh.sh` on client Macs, or paste Surge/Shadowrocket rules from `configs/proxy-tailscale-bypass.conf` on iPhone/iPad (noting iOS allows only 1 active system VPN profile unless bridged via Surge/bypass).
+5. **Client-Side Proxy Bypass**: Remind the user to run `setup-mac-remote-mesh.sh` on client Macs, or paste Surge/Shadowrocket rules from `configs/proxy-tailscale-bypass.conf` on iPhone/iPad (noting iOS allows only 1 active system VPN profile unless bridged via Surge/bypass). If a user runs custom dynamic Clash profile scripts (`Script.js`) that rewrite `fake-ip-filter` / `rules`, remind them to keep `ts.net`, `tailscale.io`, `tailscale.com`, and `rustdesk.com` exempted and `+.ts.net -> 100.100.100.100` intact.
 
 ### Phase 5 — Final Check & Safe Uninstallation
 ```bash

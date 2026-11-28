@@ -76,7 +76,12 @@ echo "[3/4] Cleaning user-level caches and preferences..."
 rm -rf \
   "${TARGET_HOME}/Library/Application Support/UURemote" \
   "${TARGET_HOME}/Library/Application Support/com.netease.uuremote" \
+  "${TARGET_HOME}/Library/Application Support/com.netease.uuremote.updater" \
+  "${TARGET_HOME}/Library/Application Support/com.netease.uuremote.server" \
+  "${TARGET_HOME}/Library/Application Support/com.netease.uuremote.helper" \
   "${TARGET_HOME}/Library/Caches/com.netease.uuremote" \
+  "${TARGET_HOME}/Library/Caches/com.netease.uuremote.server" \
+  "${TARGET_HOME}/Library/Caches/com.netease.uuremote.updater" \
   "${TARGET_HOME}/Library/HTTPStorages/com.netease.uuremote" \
   "${TARGET_HOME}/Library/Preferences/com.netease.uuremote.plist" \
   "${TARGET_HOME}/Library/Saved Application State/com.netease.uuremote.savedState" \

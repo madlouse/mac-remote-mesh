@@ -612,6 +612,30 @@ if [ "$PREVENT_SLEEP" -eq 1 ]; then
   sudo pmset -a sleep 0 displaysleep 0 autorestart 1 womp 1
 fi
 
+TS_CLI="${APPLICATIONS_DIR}/Tailscale.app/Contents/MacOS/Tailscale"
+[ -x "$TS_CLI" ] || TS_CLI="$(command -v tailscale || true)"
+if [ -n "$TS_CLI" ]; then
+  if "$TS_CLI" debug netmap 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    sys.exit(2)
+pf = d.get("PacketFilter")
+pfr = d.get("PacketFilterRules")
+if isinstance(pf, list) and len(pf) == 0 and not pfr:
+    sys.exit(10)
+' ; then
+    :
+  else
+    rc=$?
+    if [ "$rc" -eq 10 ]; then
+      echo "⚠️  [WARN] Tailscale ACL PacketFilter for this host is empty (inbound WireGuard traffic dropped by default);" >&2
+      echo "    peers connecting to :21118 may hit 'error: reset by peer'. Allow autogroup:member in https://console.tailscale.com/admin/acls/file." >&2
+    fi
+  fi
+fi
+
 echo "[6/6] Opening macOS Privacy Settings for one-time Screen Recording & Accessibility approval..."
 if [ "$SKIP_PRIVACY_OPEN" -ne 1 ]; then
   open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture" >/dev/null 2>&1 || true

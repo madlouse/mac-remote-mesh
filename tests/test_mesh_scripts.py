@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
-from check_sanitization import scan_bytes, scan_repo  # noqa: E402
+from check_sanitization import scan_bytes, scan_git_history, scan_repo  # noqa: E402
 from patch_mesh_configs import (  # noqa: E402
     patch_clash_yaml_text,
     patch_rustdesk_toml_text,
@@ -339,6 +339,72 @@ class MeshConfigAndScriptsTests(unittest.TestCase):
         png_rules = {i["rule"] for i in scan_bytes(png_meta, "img.png")}
         self.assertIn("png-metadata-tEXt", png_rules)
 
+    def test_sanitization_skips_only_synthetic_github_pr_preview_merge_commits(self):
+        import os
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            base_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "bot",
+                "GIT_AUTHOR_EMAIL": "1+bot@users.noreply.github.com",
+                "GIT_COMMITTER_NAME": "bot",
+                "GIT_COMMITTER_EMAIL": "1+bot@users.noreply.github.com",
+            }
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, env=base_env, check=True, capture_output=True)
+            (repo / "README.md").write_text("clean\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=repo, env=base_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=repo, env=base_env, check=True, capture_output=True)
+            base_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+
+            subprocess.run(["git", "checkout", "-b", "feat"], cwd=repo, env=base_env, check=True, capture_output=True)
+            (repo / "feat.txt").write_text("clean feat\n", encoding="utf-8")
+            subprocess.run(["git", "add", "feat.txt"], cwd=repo, env=base_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "feat commit"], cwd=repo, env=base_env, check=True, capture_output=True)
+            head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+
+            # Synthetic 2-parent GitHub PR preview merge commit must be skipped
+            subprocess.run(["git", "checkout", "main"], cwd=repo, env=base_env, check=True, capture_output=True)
+            synth_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "dev" + "@company.org",
+                "GIT_COMMITTER_NAME": "GitHub",
+                "GIT_COMMITTER_EMAIL": "noreply" + "@github.com",
+            }
+            subprocess.run(
+                ["git", "merge", "--no-ff", "-m", f"Merge {head_sha} into {base_sha}", "feat"],
+                cwd=repo,
+                env=synth_env,
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(scan_git_history(repo), [])
+
+            # Shallow clone (`--depth=1`, as in actions/checkout default) omits `%P` due to graft
+            shallow_repo = Path(tmp) / "shallow_repo"
+            subprocess.run(
+                ["git", "clone", "--depth=1", f"file://{repo}", str(shallow_repo)],
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(scan_git_history(shallow_repo), [])
+
+            # Real commit with a personal email must still be flagged
+            real_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "dev" + "@company.org",
+                "GIT_COMMITTER_NAME": "Tester",
+                "GIT_COMMITTER_EMAIL": "dev" + "@company.org",
+            }
+            (repo / "next.txt").write_text("next\n", encoding="utf-8")
+            subprocess.run(["git", "add", "next.txt"], cwd=repo, env=real_env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "real commit"], cwd=repo, env=real_env, check=True, capture_output=True)
+            rules = {i["rule"] for i in scan_git_history(repo)}
+            self.assertIn("personal-email", rules)
+
     def test_setup_bootstraps_clt_and_homebrew_and_installs_headless_stack(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -575,6 +641,17 @@ class MeshConfigAndScriptsTests(unittest.TestCase):
             uu_app.mkdir(parents=True)
             uu_cache = Path(env["HOME"]) / "Library" / "Caches" / "com.netease.uuremote"
             uu_cache.mkdir(parents=True)
+            uu_extra_dirs = [
+                Path(env["HOME"]) / "Library" / "Application Support" / "com.netease.uuremote.updater",
+                Path(env["HOME"]) / "Library" / "Application Support" / "com.netease.uuremote.server",
+                Path(env["HOME"]) / "Library" / "Application Support" / "com.netease.uuremote.helper",
+                Path(env["HOME"]) / "Library" / "Caches" / "com.netease.uuremote.server",
+                Path(env["HOME"]) / "Library" / "Caches" / "com.netease.uuremote.updater",
+            ]
+            for d in uu_extra_dirs:
+                d.mkdir(parents=True)
+            sibling = Path(env["HOME"]) / "Library" / "Application Support" / "com.netease.other"
+            sibling.mkdir(parents=True)
 
             blocked = subprocess.run(["bash", str(SCRIPTS_DIR / "remove-uuremote.sh")], env=env, capture_output=True, text=True)
             self.assertEqual(blocked.returncode, 1)
@@ -587,6 +664,9 @@ class MeshConfigAndScriptsTests(unittest.TestCase):
             self.assertEqual(cleaned.returncode, 0, cleaned.stderr)
             self.assertFalse(uu_app.exists())
             self.assertFalse(uu_cache.exists())
+            for d in uu_extra_dirs:
+                self.assertFalse(d.exists(), f"residual UURemote dir not removed: {d}")
+            self.assertTrue(sibling.exists(), "unrelated sibling directory must be preserved")
 
     def test_shell_scripts_syntax_help_and_doctor_diagnostics(self):
         scripts = sorted(SCRIPTS_DIR.glob("*.sh"))
@@ -600,23 +680,74 @@ class MeshConfigAndScriptsTests(unittest.TestCase):
             env, _ = _build_mock_sandbox(root, {"arch": "arm64", "listen_ports": ["21118", "47990"]})
             ts = Path(env["MESH_APPS_DIR"]) / "Tailscale.app" / "Contents" / "MacOS" / "Tailscale"
             ts.parent.mkdir(parents=True, exist_ok=True)
-            _write_exec(ts, "#!/usr/bin/env bash\nif [ \"$1\" = \"ip\" ]; then echo '100.64.0.10'; elif [ \"$1\" = \"status\" ]; then echo '100.64.0.20 direct'; fi\n")
+            _write_exec(
+                ts,
+                "#!/usr/bin/env bash\n"
+                "if [ \"$1\" = \"ip\" ]; then echo '100.64.0.10';\n"
+                "elif [ \"$1\" = \"status\" ]; then echo '100.64.0.20 direct';\n"
+                "elif [ \"$1\" = \"debug\" ] && [ \"$2\" = \"netmap\" ]; then echo '{\"PacketFilter\": [{\"Srcs\": [\"*\"]}], \"PacketFilterRules\": [\"rule1\"]}'; fi\n",
+            )
             rd = Path(env["HOME"]) / "Library/Preferences/com.carriez.RustDesk/RustDesk2.toml"
             rd.parent.mkdir(parents=True)
             rd.write_text("[options]\ndirect-server = 'Y'\ndirect-access-port = '21118'\n")
             sun = Path(env["HOME"]) / ".config/sunshine/sunshine.conf"
             sun.parent.mkdir(parents=True)
-            sun.write_text("packetsize = 1024\nvt_realtime = enabled\ncsrf_allowed_origins = https://100.64.0.10:47990\n")
+            sun.write_text("packetsize = 1024\nvt_realtime = enabled\nfec_percentage = 20\ncsrf_allowed_origins = https://100.64.0.10:47990\n")
 
             proc = subprocess.run(["bash", str(SCRIPTS_DIR / "doctor-remote-mesh.sh")], env=env, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("[OK]   Tailscale ACL PacketFilter active", proc.stdout)
             self.assertIn("[OK]   RustDesk direct port :21118 is actively listening.", proc.stdout)
             self.assertIn("[OK]   Sunshine: csrf_allowed_origins configured.", proc.stdout)
+            self.assertNotIn("local-ip-addr points to Clash Fake-IP", proc.stdout)
+            self.assertNotIn("missing fec_percentage=20", proc.stdout)
 
-            # Missing Tailscale IP in csrf_allowed_origins -> WARN
+            # Empty PacketFilter, Fake-IP in RustDesk2.toml, missing fec_percentage & Tailscale IP -> WARN
+            _write_exec(
+                ts,
+                "#!/usr/bin/env bash\n"
+                "if [ \"$1\" = \"ip\" ]; then echo '100.64.0.10';\n"
+                "elif [ \"$1\" = \"status\" ]; then echo '100.64.0.20 direct';\n"
+                "elif [ \"$1\" = \"debug\" ] && [ \"$2\" = \"netmap\" ]; then echo '{\"PacketFilter\": [], \"PacketFilterRules\": null}'; fi\n",
+            )
+            rd.write_text("[options]\ndirect-server = 'Y'\ndirect-access-port = '21118'\nlocal-ip-addr = '198.18.0.1'\n")
             sun.write_text("packetsize = 1024\nvt_realtime = enabled\ncsrf_allowed_origins = https://192.168.1.10:47990\n")
             proc2 = subprocess.run(["bash", str(SCRIPTS_DIR / "doctor-remote-mesh.sh")], env=env, capture_output=True, text=True)
+            self.assertEqual(proc2.returncode, 0, proc2.stderr)
+            self.assertIn("[WARN] Tailscale ACL PacketFilter is empty", proc2.stdout)
+            self.assertIn("[WARN] RustDesk2.toml local-ip-addr points to Clash Fake-IP", proc2.stdout)
+            self.assertIn("[WARN] Sunshine: missing fec_percentage=20", proc2.stdout)
             self.assertIn("[WARN] Sunshine: csrf_allowed_origins missing current Tailscale IP", proc2.stdout)
+
+    def test_setup_warns_non_blocking_when_tailscale_packet_filter_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env, _ = _build_mock_sandbox(
+                root,
+                {
+                    "arch": "arm64",
+                    "has_clt": True,
+                    "preinstall_brew": True,
+                    "installed_casks": ["tailscale-app", "rustdesk", "moonlight"],
+                },
+            )
+            ts = Path(env["MESH_APPS_DIR"]) / "Tailscale.app" / "Contents" / "MacOS" / "Tailscale"
+            ts.parent.mkdir(parents=True, exist_ok=True)
+            _write_exec(
+                ts,
+                "#!/usr/bin/env bash\n"
+                "if [ \"$1\" = \"ip\" ]; then echo '100.64.0.10';\n"
+                "elif [ \"$1\" = \"debug\" ] && [ \"$2\" = \"netmap\" ]; then echo '{\"PacketFilter\": [], \"PacketFilterRules\": null}'; fi\n",
+            )
+            proc = subprocess.run(
+                ["bash", str(SCRIPTS_DIR / "setup-mac-remote-mesh.sh"), "--client-only", "--no-brew-update"],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+            self.assertIn("Tailscale ACL PacketFilter for this host is empty", proc.stderr)
 
 
 if __name__ == "__main__":
